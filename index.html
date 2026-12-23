@@ -3,219 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DROP HOSTING 2029 // FIXED</title>
+<title>DROP HOSTING 2029</title>
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
-  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top right, #1e1b4b, #090d16 60%, #020617); color: #f8fafc; padding: 18px 14px; display: flex; justify-content: center; }
-  .glass-card { width: 100%; max-width: 440px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 26px; padding: 24px 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65); }
-  .header { text-align: center; margin-bottom: 18px; }
-  .header h1 { margin: 0; font-size: 23px; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .status-pill { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; padding: 10px 14px; border-radius: 14px; font-size: 12.5px; margin-bottom: 20px; text-align: center; line-height: 1.45; }
-  .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; }
-  .tabs { display: flex; background: rgba(2, 6, 23, 0.65); padding: 4px; border-radius: 14px; margin-bottom: 16px; border: 1px solid rgba(255, 255, 255, 0.08); }
-  .tab { flex: 1; text-align: center; padding: 10px 8px; font-weight: 700; font-size: 13.5px; color: #94a3b8; cursor: pointer; border-radius: 10px; }
-  .tab.active { background: linear-gradient(135deg, #0284c7, #6366f1); color: #ffffff; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  input[type="text"], textarea { width: 100%; padding: 13px 14px; background: rgba(2, 6, 23, 0.78); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 14px; color: #f8fafc; font-size: 14px; outline: none; margin-bottom: 12px; }
-  input[type="text"]:focus, textarea:focus { border-color: #38bdf8; }
-  textarea { height: 150px; resize: vertical; font-family: monospace; font-size: 13px; }
-  .file-box { border: 2px dashed rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.05); border-radius: 14px; padding: 30px 16px; text-align: center; margin-bottom: 12px; color: #cbd5e1; font-size: 14px; cursor: pointer; }
-  .btn-deploy { width: 100%; padding: 15px; background: linear-gradient(90deg, #06b6d4, #6366f1, #a855f7); color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
-  .btn-deploy:active { transform: scale(0.97); }
-  .list-head { margin: 24px 0 12px; font-size: 14px; font-weight: 700; color: #94a3b8; }
-  .item { display: flex; align-items: center; justify-content: space-between; background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(255, 255, 255, 0.1); padding: 11px 12px; border-radius: 14px; margin-bottom: 9px; gap: 6px; }
-  .item-name { font-weight: 600; font-size: 14px; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-  .actions { display: flex; gap: 6px; }
-  .btn-sm { border: none; padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .btn-open { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-  .btn-copy { background: #10b981; color: #022c22; }
-  .btn-del { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{margin:0;min-height:100vh;background:#090d16;color:#f8fafc;padding:16px;display:flex;justify-content:center}
+  .card{width:100%;max-width:430px;background:#111827;border:1px solid #38bdf8;border-radius:24px;padding:22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  h1{margin:0 0 14px;font-size:22px;text-align:center;color:#38bdf8}
+  .badge{background:rgba(16,185,129,.15);border:1px solid #10b981;color:#34d399;padding:10px;border-radius:12px;font-size:12.5px;text-align:center;margin-bottom:16px}
+  .tabs{display:flex;background:#020617;padding:4px;border-radius:12px;margin-bottom:14px}
+  .tab{flex:1;text-align:center;padding:9px;font-weight:700;font-size:13px;color:#94a3b8;cursor:pointer;border-radius:9px}
+  .tab.active{background:#4f46e5;color:#fff}
+  .panel{display:none}.panel.active{display:block}
+  input,textarea{width:100%;padding:12px;background:#020617;border:1px solid #334155;border-radius:12px;color:#fff;font-size:14px;outline:none;margin-bottom:12px}
+  textarea{height:140px;resize:vertical;font-family:monospace}
+  .fbox{border:2px dashed #38bdf8;border-radius:12px;padding:24px;text-align:center;margin-bottom:12px;cursor:pointer;font-size:14px}
+  .btn-go{width:100%;padding:14px;background:linear-gradient(90deg,#06b6d4,#6366f1);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
+  .head{margin:20px 0 10px;font-size:14px;font-weight:700;color:#94a3b8}
+  .item{display:flex;align-items:center;justify-content:space-between;background:#1e293b;padding:10px 12px;border-radius:12px;margin-bottom:8px;gap:6px}
+  .name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .bsm{border:none;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .b1{background:#0284c7;color:#fff}.b2{background:#10b981;color:#022c22}.b3{background:#ef4444;color:#fff}
 </style>
 </head>
 <body>
-
-<div class="glass-card">
-  <div class="header">
-    <h1>⚡ DROP HOSTING 2029</h1>
-  </div>
-
-  <div class="status-pill">
-    <div class="dot"></div>
-    <div><strong>SYSTEM FIXED // READY TO RUN</strong><br>สร้างลิงก์สาธารณะ & ส่งให้เพื่อนเปิดได้ทันที</div>
-  </div>
-
+<div class="card">
+  <h1>⚡ DROP HOSTING 2029</h1>
+  <div class="badge">🟢 <strong>ONLINE 100% READY</strong> — สร้างลิงก์ส่งเพื่อนเปิดได้ทันที</div>
   <div class="tabs">
-    <div class="tab active" id="tab-paste">วางโค้ด (Paste)</div>
-    <div class="tab" id="tab-upload">อัปโหลดไฟล์ (.html)</div>
+    <div class="tab active" id="t1">วางโค้ด (Paste)</div>
+    <div class="tab" id="t2">อัปโหลด (.html)</div>
   </div>
-
-  <input type="text" id="proj-name" placeholder="ตั้งชื่อโปรเจกต์ (เช่น cyber-web)">
-
-  <div id="panel-paste" class="panel active">
-    <textarea id="code-input" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
+  <input type="text" id="pname" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-game)">
+  <div id="p1" class="panel active"><textarea id="code" placeholder="วางโค้ด HTML ที่นี่..."></textarea></div>
+  <div id="p2" class="panel">
+    <div class="fbox" id="dz">📂 แตะเลือกไฟล์ <strong>.html</strong><div id="fl" style="color:#38bdf8;margin-top:6px"></div></div>
+    <input type="file" id="fin" accept=".html,.htm" style="display:none">
   </div>
-
-  <div id="panel-upload" class="panel">
-    <div class="file-box" id="drop-zone">
-      🚀 แตะเพื่อเลือกไฟล์ <strong>.html</strong> จากเครื่อง
-      <div id="file-label" style="margin-top:8px; color:#38bdf8; font-weight:700;"></div>
-    </div>
-    <input type="file" id="file-input" accept=".html,.htm" style="display:none">
-  </div>
-
-  <button type="button" class="btn-deploy" id="deploy-btn">⚡ สร้างและออนไลน์เว็บไซต์ทันที</button>
-
-  <div class="list-head">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="count">0</span>)</div>
-  <div id="site-list"></div>
+  <button type="button" class="btn-go" id="go">⚡ สร้างและรันเว็บไซต์ทันที</button>
+  <div class="head">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="cnt">0</span>)</div>
+  <div id="list"></div>
 </div>
-
 <script>
-  const STORAGE_KEY = 'drop_hosting_fixed_2029';
-  let memorySites = [];
-  let uploadedCode = '';
-
-  function encodeSafe(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = '';
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-
-  function decodeSafe(b64) {
-    let str = b64.replace(/-/g, '+').replace(/_/g, '/');
-    while (str.length % 4) str += '=';
-    const bin = atob(str);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
-  }
-
-  (function loadSharedSite() {
-    const hash = window.location.hash;
-    if (!hash || !hash.includes('s=')) return;
-    try {
-      const cleanHash = hash.startsWith('#') ? hash.slice(1) : hash;
-      const sPart = cleanHash.split('&').find(p => p.startsWith('s='));
-      if (sPart) {
-        const html = decodeSafe(sPart.slice(2));
-        document.open();
-        document.write(html);
-        document.close();
-      }
-    } catch (err) {
-      alert('ลิงก์ไม่สมบูรณ์หรือถูกตัดระหว่างส่ง');
-    }
-  })();
-
-  document.getElementById('tab-paste').onclick = function() {
-    this.classList.add('active');
-    document.getElementById('tab-upload').classList.remove('active');
-    document.getElementById('panel-paste').classList.add('active');
-    document.getElementById('panel-upload').classList.remove('active');
-  };
-
-  document.getElementById('tab-upload').onclick = function() {
-    this.classList.add('active');
-    document.getElementById('tab-paste').classList.remove('active');
-    document.getElementById('panel-upload').classList.add('active');
-    document.getElementById('panel-paste').classList.remove('active');
-  };
-
-  document.getElementById('drop-zone').onclick = function() {
-    document.getElementById('file-input').click();
-  };
-
-  document.getElementById('file-input').onchange = function() {
-    const file = this.files[0];
-    if (!file) return;
-    document.getElementById('file-label').textContent = 'ไฟล์พร้อมอัปโหลด: ' + file.name;
-    if (!document.getElementById('proj-name').value) {
-      document.getElementById('proj-name').value = file.name.replace(/\.html?$/i, '');
-    }
-    const reader = new FileReader();
-    reader.onload = e => { uploadedCode = e.target.result; };
-    reader.readAsText(file);
-  };
-
-  function getSites() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) memorySites = JSON.parse(saved);
-    } catch (e) {}
-    return memorySites;
-  }
-
-  function saveSites(list) {
-    memorySites = list;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => alert('คัดลอกลิงก์สำเร็จ! ส่งให้เพื่อนเปิดได้ทันที'));
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      alert('คัดลอกลิงก์สำเร็จ!');
-    }
-  }
-
-  function renderList() {
-    const sites = getSites();
-    document.getElementById('count').textContent = sites.length;
-    const list = document.getElementById('site-list');
-    list.innerHTML = '';
-
-    sites.forEach(site => {
-      const div = document.createElement('div');
-      div.className = 'item';
-
-      const nameEl = document.createElement('div');
-      nameEl.className = 'item-name';
-      nameEl.textContent = '⚡ ' + site.name;
-
-      const actions = document.createElement('div');
-      actions.className = 'actions';
-
-      const btnOpen = document.createElement('button');
-      btnOpen.type = 'button';
-      btnOpen.className = 'btn-sm btn-open';
-      btnOpen.textContent = 'เปิดดู';
-      btnOpen.onclick = () => { window.open(site.url, '_blank'); };
-
-      const btnCopy = document.createElement('button');
-      btnCopy.type = 'button';
-      btnCopy.className = 'btn-sm btn-copy';
-      btnCopy.textContent = 'คัดลอกส่งเพื่อน';
-      btnCopy.onclick = () => copyText(site.url);
-
-      const btnDel = document.createElement('button');
-      btnDel.type = 'button';
-      btnDel.className = 'btn-sm btn-del';
-      btnDel.textContent = 'ลบ';
-      btnDel.onclick = () => {
-        saveSites(getSites().filter(s => s.id !== site.id));
-        renderList();
-      };
-
-      actions.append(btnOpen, btnCopy, btnDel);
-      div.append(nameEl, actions);
-      list.appendChild(div);
-    });
-  }
-
-  document.getElementById('deploy-btn').onclick = function() {
-    const isPaste = document.getElementById('panel-paste').classList.contains('active');
-    const code = isPaste ? document.getElementById('code-input').value.trim() : uploadedCode.trim();
-    if (!code) {
-      alert('กรุณาวางโค้ดหรือเลือกไฟล์ .html ก่อนครับ');
-      return;
-    }
-
-    const sites = getSites();
-    let rawName = document.getElementById('proj-name').value.trim();
+const K='dh_2029_ok';let mem=[],up='';
+function enc(s){const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i++)r+=String.fromCharCode(b[i]);return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(b){let s=b.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return new TextDecoder().decode(a)}
+(function(){const h=location.hash;if(!h.includes('s='))return;try{const p=h.slice(1).split('&').find(x=>x.startsWith('s='));if(p){document.open();document.write(dec(p.slice(2)));document.close()}}catch(e){alert('ลิงก์ไม่สมบูรณ์')}})();
+t1.onclick=()=>{t1.classList.add('active');t2.classList.remove('active');p1.classList.add('active');p2.classList.remove('active')};
+t2.onclick=()=>{t2.classList.add('active');t1.classList.remove('active');p2.classList.add('active');p1.classList.remove('active')};
+dz.onclick=()=>fin.click();
+fin.onchange=()=>{const f=fin.files[0];if(!f)return;fl.textContent=f.name;if(!pname.value)pname.value=f.name.replace(/\.html?$/i,'');const r=new FileReader();r.onload=e=>up=e.target.result;r.readAsText(f)};
+function getS(){try{const d=localStorage.getItem(K);if(d)mem=JSON.parse(d)}catch(e){}return mem}
+function saveS(l){mem=l;try{localStorage.setItem(K,JSON.stringify(l))}catch(e){}}
+function cp(t){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('คัดลอกลิงก์แล้ว!'));else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);alert('คัดลอกลิงก์แล้ว!')}}
+function render(){const s=getS();cnt.textContent=s.length;list.innerHTML='';s.forEach(x=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<div class="name">⚡ ${x.n}</div>`;const b1=document.createElement('button');b1.className='bsm b1';b1.textContent='เปิดดู';b1.onclick=()=>window.open(x.u,'_blank');const b2=document.createElement('button');b2.className='bsm b2';b2.textContent='คัดลอก';b2.onclick=()=>cp(x.u);const b3=document.createElement('button');b3.className='bsm b3';b3.textContent='ลบ';b3.onclick=()=>{saveS(getS().filter(i=>i.id!==x.id));render()};d.append(b1,b2,b3);list.appendChild(d)})}
+go.onclick=()=>{const c=p1.classList.contains('active')?code.value.trim():up.trim();if(!c)return alert('กรุณาวางโค้ดก่อนครับ');const s=getS(),n=(pname.value.trim()||'web-'+(s.length+1)).replace(/[^a-zA-Z0-9ก-๙_-]/g,'-'),u=location.href.split('#')[0].split('?')[0]+'#p='+encodeURIComponent(n)+'&s='+enc(c);s.unshift({id:Date.now(),n:n,u:u});saveS(s);pname.value='';code.value='';fl.textContent='';up='';render()};
+render();
+</script>
+</body>
+</html>
