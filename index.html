@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>DROP HOSTING 2026 - karn_suchanon</title>
+  <script src="https://cloudflare.com"></script>
   <style>
     *{box-sizing:border-box}
     body{margin:0;padding:16px;background:#0b0d14;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center}
@@ -26,8 +26,9 @@
     .card{background:#0b0d14;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-bottom:10px}
     .pname{font-weight:700;font-size:15px;color:#f1f5f9;margin-bottom:8px;display:block}
     .acts{display:flex;gap:6px;flex-wrap:wrap}
-    .bsm{border:0;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;color:#fff}
+    .bsm{border:0;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;color:#fff}
     .bopen{background:#10b981}
+    .bcopy{background:#3b82f6}
     .bdel{background:#ef4444}
     .hide{display:none!important}
     .ft{text-align:center;margin-top:16px;font-size:12px;color:#64748b}
@@ -68,6 +69,24 @@
   <script>
     let list = [], mode = 'paste', upCode = '';
     try { list = JSON.parse(localStorage.getItem('dh2026_v2') || '[]'); } catch (e) { list = []; }
+
+    function checkSharedLink() {
+      const h = window.location.hash;
+      if (h && h.startsWith('#run=')) {
+        try {
+          const encoded = h.slice(5);
+          const decoded = typeof LZString !== 'undefined'
+            ? LZString.decompressFromEncodedURIComponent(encoded)
+            : decodeURIComponent(escape(atob(encoded)));
+          if (decoded) {
+            const fr = document.getElementById('frame');
+            fr.srcdoc = decoded;
+            fr.classList.remove('hide');
+            document.getElementById('xbtn').classList.remove('hide');
+          }
+        } catch (e) {}
+      }
+    }
 
     function sw(m) {
       mode = m;
@@ -118,6 +137,39 @@
       fr.srcdoc = '';
       fr.classList.add('hide');
       document.getElementById('xbtn').classList.add('hide');
+      if (window.location.hash.startsWith('#run=')) {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
+    async function copyLink(id, btn) {
+      const it = list.find(x => x.id === id);
+      if (!it) return;
+      const oldText = btn.innerText;
+      btn.innerText = '⏳ กำลังสร้างลิงก์...';
+
+      const base = window.location.origin + window.location.pathname;
+      const compressed = typeof LZString !== 'undefined'
+        ? LZString.compressToEncodedURIComponent(it.code)
+        : btoa(unescape(encodeURIComponent(it.code)));
+      let finalUrl = base + '#run=' + compressed;
+
+      try {
+        const res = await fetch('https://is.gd' + encodeURIComponent(finalUrl));
+        if (res.ok) {
+          const shortUrl = (await res.text()).trim();
+          if (shortUrl.startsWith('http')) finalUrl = shortUrl;
+        }
+      } catch (e) {}
+
+      try {
+        await navigator.clipboard.writeText(finalUrl);
+        btn.innerText = '✅ คัดลอกแล้ว!';
+      } catch (e) {
+        prompt('คัดลอกลิงก์ด้านล่างนี้:', finalUrl);
+        btn.innerText = oldText;
+      }
+      setTimeout(() => { btn.innerText = oldText; }, 2000);
     }
 
     function delIt(id) {
@@ -136,12 +188,15 @@
         d.innerHTML = '<span class="pname">📄 ' + x.name.replace(/</g, '&lt;') + '</span>' +
           '<div class="acts">' +
           '<button type="button" class="bsm bopen" onclick="openIt(' + x.id + ')">▶ เปิดเล่นเต็มจอ</button>' +
+          '<button type="button" class="bsm bcopy" onclick="copyLink(' + x.id + ', this)">🔗 คัดลอกลิงก์</button>' +
           '<button type="button" class="bsm bdel" onclick="delIt(' + x.id + ')">🗑️ ลบ</button>' +
           '</div>';
         box.appendChild(d);
       });
     }
+
     draw();
+    checkSharedLink();
   </script>
 </body>
 </html>
