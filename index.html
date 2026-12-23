@@ -73,18 +73,20 @@
     function checkSharedLink() {
       const h = window.location.hash;
       if (h && h.startsWith('#run=')) {
-        try {
-          const encoded = h.slice(5);
-          const decoded = typeof LZString !== 'undefined'
-            ? LZString.decompressFromEncodedURIComponent(encoded)
-            : decodeURIComponent(escape(atob(encoded)));
-          if (decoded) {
-            const fr = document.getElementById('frame');
-            fr.srcdoc = decoded;
-            fr.classList.remove('hide');
-            document.getElementById('xbtn').classList.remove('hide');
-          }
-        } catch (e) {}
+        const encoded = h.slice(5);
+        let decoded = '';
+        if (typeof LZString !== 'undefined') {
+          try { decoded = LZString.decompressFromEncodedURIComponent(encoded); } catch (e) {}
+        }
+        if (!decoded) {
+          try { decoded = decodeURIComponent(escape(atob(encoded))); } catch (e) {}
+        }
+        if (decoded) {
+          const fr = document.getElementById('frame');
+          fr.srcdoc = decoded;
+          fr.classList.remove('hide');
+          document.getElementById('xbtn').classList.remove('hide');
+        }
       }
     }
 
@@ -142,34 +144,55 @@
       }
     }
 
+    function shortenViaJsonp(longUrl) {
+      return new Promise((resolve) => {
+        const cbName = 'isgd_cb_' + Date.now();
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          delete window[cbName];
+          script.remove();
+          resolve(longUrl);
+        }, 4000);
+
+        window[cbName] = function(data) {
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+          resolve(data && data.shorturl ? data.shorturl : longUrl);
+        };
+
+        script.src = 'https://is.gd' + cbName + '&url=' + encodeURIComponent(longUrl);
+        script.onerror = () => {
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+          resolve(longUrl);
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     async function copyLink(id, btn) {
       const it = list.find(x => x.id === id);
       if (!it) return;
       const oldText = btn.innerText;
-      btn.innerText = '⏳ กำลังสร้างลิงก์...';
+      btn.innerText = '⏳ กำลังย่อลิงก์...';
 
       const base = window.location.origin + window.location.pathname;
       const compressed = typeof LZString !== 'undefined'
         ? LZString.compressToEncodedURIComponent(it.code)
         : btoa(unescape(encodeURIComponent(it.code)));
-      let finalUrl = base + '#run=' + compressed;
-
-      try {
-        const res = await fetch('https://is.gd' + encodeURIComponent(finalUrl));
-        if (res.ok) {
-          const shortUrl = (await res.text()).trim();
-          if (shortUrl.startsWith('http')) finalUrl = shortUrl;
-        }
-      } catch (e) {}
+      const longUrl = base + '#run=' + compressed;
+      const finalUrl = await shortenViaJsonp(longUrl);
 
       try {
         await navigator.clipboard.writeText(finalUrl);
-        btn.innerText = '✅ คัดลอกแล้ว!';
+        btn.innerText = finalUrl.includes('is.gd') ? '✅ คัดลอกลิงก์สั้นแล้ว!' : '✅ คัดลอกลิงก์แล้ว!';
       } catch (e) {
         prompt('คัดลอกลิงก์ด้านล่างนี้:', finalUrl);
         btn.innerText = oldText;
       }
-      setTimeout(() => { btn.innerText = oldText; }, 2000);
+      setTimeout(() => { btn.innerText = oldText; }, 2500);
     }
 
     function delIt(id) {
