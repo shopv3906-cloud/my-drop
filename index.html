@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DROP HOSTING 2029</title>
-<style id="dh-style">
+<style id="dh-css">
   *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   body{margin:0;min-height:100vh;background:#090d16;color:#f8fafc;padding:16px;display:flex;justify-content:center}
   .card{width:100%;max-width:430px;background:#111827;border:1px solid #38bdf8;border-radius:24px;padding:22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
@@ -24,11 +24,14 @@
   .bsm{border:none;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
   .b1{background:#0284c7;color:#fff}.b2{background:#10b981;color:#022c22}.b3{background:#ef4444;color:#fff}
 </style>
+<script>
+if(location.hash.includes('s=')){document.write('<style>#dh-app,#dh-css{display:none!important}</style>');}
+</script>
 </head>
-<body id="dh-body">
-<div class="card">
+<body>
+<div class="card" id="dh-app">
   <h1>⚡ DROP HOSTING 2029</h1>
-  <div class="badge">🟢 <strong>SEPARATE PAGE READY</strong> — แยกหน้าเต็มจอ 100%</div>
+  <div class="badge">🟢 <strong>NO-OVERLAP 100%</strong> — แยกหน้าเต็มจอเด็ดขาด</div>
   <div class="tabs">
     <div class="tab active" id="t1">วางโค้ด (Paste)</div>
     <div class="tab" id="t2">อัปโหลด (.html)</div>
@@ -44,20 +47,22 @@
   <div id="list"></div>
 </div>
 <script>
-const K='dh_2029_sep';let mem=[],up='';
+const K='dh_2029_final';let mem=[],up='';
 function enc(s){const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i++)r+=String.fromCharCode(b[i]);return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function dec(b){let s=b.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return new TextDecoder().decode(a)}
-(function(){const h=location.hash;if(!h.includes('s='))return;try{const p=h.slice(1).split('&').find(x=>x.startsWith('s='));if(p){const html=dec(p.slice(2));const doc=new DOMParser().parseFromString(html,'text/html');document.head.innerHTML=doc.head.innerHTML;document.body.className=doc.body.className;document.body.style.cssText=doc.body.style.cssText;document.body.innerHTML=doc.body.innerHTML;doc.querySelectorAll('script').forEach(oldS=>{const newS=document.createElement('script');newS.textContent=oldS.textContent;document.body.appendChild(newS)})}}catch(e){alert('ลิงก์ไม่สมบูรณ์')}})();
-t1.onclick=()=>{t1.classList.add('active');t2.classList.remove('active');p1.classList.add('active');p2.classList.remove('active')};
-t2.onclick=()=>{t2.classList.add('active');t1.classList.remove('active');p2.classList.add('active');p1.classList.remove('active')};
-dz.onclick=()=>fin.click();
-fin.onchange=()=>{const f=fin.files[0];if(!f)return;fl.textContent=f.name;if(!pname.value)pname.value=f.name.replace(/\.html?$/i,'');const r=new FileReader();r.onload=e=>up=e.target.result;r.readAsText(f)};
-function getS(){try{const d=localStorage.getItem(K);if(d)mem=JSON.parse(d)}catch(e){}return mem}
-function saveS(l){mem=l;try{localStorage.setItem(K,JSON.stringify(l))}catch(e){}}
-function cp(t){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('คัดลอกลิงก์แล้ว!'));else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);alert('คัดลอกลิงก์แล้ว!')}}
-function render(){const s=getS();cnt.textContent=s.length;list.innerHTML='';s.forEach(x=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<div class="name">⚡ ${x.n}</div>`;const b1=document.createElement('button');b1.className='bsm b1';b1.textContent='เปิดดู';b1.onclick=()=>window.open(x.u,'_blank');const b2=document.createElement('button');b2.className='bsm b2';b2.textContent='คัดลอก';b2.onclick=()=>cp(x.u);const b3=document.createElement('button');b3.className='bsm b3';b3.textContent='ลบ';b3.onclick=()=>{saveS(getS().filter(i=>i.id!==x.id));render()};d.append(b1,b2,b3);list.appendChild(d)})}
-go.onclick=()=>{const c=p1.classList.contains('active')?code.value.trim():up.trim();if(!c)return alert('กรุณาวางโค้ดก่อนครับ');const s=getS(),n=(pname.value.trim()||'web-'+(s.length+1)).replace(/[^a-zA-Z0-9ก-๙_-]/g,'-'),u=location.href.split('#')[0].split('?')[0]+'#p='+encodeURIComponent(n)+'&s='+enc(c);s.unshift({id:Date.now(),n:n,u:u});saveS(s);pname.value='';code.value='';fl.textContent='';up='';render()};
-render();
+(function(){const h=location.hash;if(!h.includes('s='))return;try{const p=h.slice(1).split('&').find(x=>x.startsWith('s='));if(p){const app=document.getElementById('dh-app'),css=document.getElementById('dh-css');if(app)app.remove();if(css)css.remove();const html=dec(p.slice(2));const doc=new DOMParser().parseFromString(html,'text/html');document.head.innerHTML=doc.head.innerHTML;document.body.className=doc.body.className;document.body.style.cssText=doc.body.style.cssText;document.body.innerHTML=doc.body.innerHTML;doc.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;document.body.appendChild(n)})}}catch(e){alert('ลิงก์ไม่สมบูรณ์')}})();
+if(!location.hash.includes('s=')){
+  t1.onclick=()=>{t1.classList.add('active');t2.classList.remove('active');p1.classList.add('active');p2.classList.remove('active')};
+  t2.onclick=()=>{t2.classList.add('active');t1.classList.remove('active');p2.classList.add('active');p1.classList.remove('active')};
+  dz.onclick=()=>fin.click();
+  fin.onchange=()=>{const f=fin.files[0];if(!f)return;fl.textContent=f.name;if(!pname.value)pname.value=f.name.replace(/\.html?$/i,'');const r=new FileReader();r.onload=e=>up=e.target.result;r.readAsText(f)};
+  function getS(){try{const d=localStorage.getItem(K);if(d)mem=JSON.parse(d)}catch(e){}return mem}
+  function saveS(l){mem=l;try{localStorage.setItem(K,JSON.stringify(l))}catch(e){}}
+  function cp(t){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('คัดลอกลิงก์แล้ว!'));else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);alert('คัดลอกลิงก์แล้ว!')}}
+  function render(){const s=getS();cnt.textContent=s.length;list.innerHTML='';s.forEach(x=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<div class="name">⚡ ${x.n}</div>`;const b1=document.createElement('button');b1.className='bsm b1';b1.textContent='เปิดดู';b1.onclick=()=>window.open(x.u,'_blank');const b2=document.createElement('button');b2.className='bsm b2';b2.textContent='คัดลอก';b2.onclick=()=>cp(x.u);const b3=document.createElement('button');b3.className='bsm b3';b3.textContent='ลบ';b3.onclick=()=>{saveS(getS().filter(i=>i.id!==x.id));render()};d.append(b1,b2,b3);list.appendChild(d)})}
+  go.onclick=()=>{const c=p1.classList.contains('active')?code.value.trim():up.trim();if(!c)return alert('กรุณาวางโค้ดก่อนครับ');const s=getS(),n=(pname.value.trim()||'web-'+(s.length+1)).replace(/[^a-zA-Z0-9ก-๙_-]/g,'-'),u=location.href.split('#')[0].split('?')[0]+'#p='+encodeURIComponent(n)+'&s='+enc(c);s.unshift({id:Date.now(),n:n,u:u});saveS(s);pname.value='';code.value='';fl.textContent='';up='';render()};
+  render();
+}
 </script>
 </body>
 </html>
