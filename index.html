@@ -1,85 +1,198 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>DROP HOSTING 2026 - karn_suchanon</title>
-  <script src="https://cloudflare.com"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background-color: #0b0e17; color: #ffffff; min-height: 100vh; display: flex; justify-content: center; padding: 16px; }
-    .container { width: 100%; max-width: 440px; background: #131826; border: 1px solid #1f273d; border-radius: 20px; padding: 22px 18px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5); height: fit-content; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px;
+      background: #0b0d14; color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; justify-content: center;
+    }
+    .container {
+      width: 100%; max-width: 480px;
+      background: #131622; border: 1px solid #1e293b;
+      border-radius: 20px; padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
     .header { text-align: center; margin-bottom: 16px; }
-    .header h1 { font-size: 1.45rem; font-weight: 800; color: #38bdf8; }
-    .owner-badge { display: inline-block; margin-top: 8px; padding: 5px 16px; background: #1e2638; border: 1px solid #334155; border-radius: 999px; font-size: 0.85rem; color: #e2e8f0; }
-    .status-bar { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; padding: 10px 12px; border-radius: 12px; font-size: 0.82rem; text-align: center; margin-bottom: 18px; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #0b0e17; padding: 4px; border-radius: 12px; margin-bottom: 14px; border: 1px solid #1f273d; }
-    .tab-btn { padding: 10px; border: none; background: transparent; color: #94a3b8; font-weight: 600; font-size: 0.9rem; border-radius: 9px; cursor: pointer; }
-    .tab-btn.active { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff; }
-    input[type="text"], textarea { width: 100%; background: #0b0e17; border: 1px solid #263047; border-radius: 12px; padding: 12px 14px; color: #f8fafc; font-size: 0.9rem; margin-bottom: 12px; outline: none; }
-    textarea { height: 170px; resize: vertical; font-family: monospace; }
-    .file-box { display: none; border: 2px dashed #2d3852; border-radius: 12px; padding: 35px 15px; text-align: center; margin-bottom: 12px; background: #0b0e17; color: #94a3b8; cursor: pointer; }
-    .deploy-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(90deg, #10b981, #4f46e5); color: #ffffff; font-size: 1rem; font-weight: 700; cursor: pointer; margin-bottom: 22px; }
-    .section-title { font-size: 0.95rem; font-weight: 700; color: #38bdf8; margin-bottom: 12px; }
-    .project-item { background: #0b0e17; border: 1px solid #1f273d; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .project-name { font-size: 0.92rem; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .btn-group { display: flex; gap: 6px; flex-shrink: 0; }
-    .btn-sm { border: none; padding: 7px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; color: #fff; cursor: pointer; }
+    .header h1 {
+      margin: 0; font-size: 22px; color: #facc15;
+      letter-spacing: 0.5px;
+    }
+    .owner-badge {
+      display: inline-block; margin-top: 8px;
+      background: #1e293b; color: #cbd5e1;
+      padding: 4px 14px; border-radius: 99px;
+      font-size: 13px; border: 1px solid #334155;
+    }
+    .status-bar {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7; padding: 8px 12px;
+      border-radius: 10px; font-size: 12px;
+      text-align: center; margin-bottom: 16px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8px; background: #0b0d14;
+      padding: 6px; border-radius: 12px; margin-bottom: 14px;
+    }
+    .tab {
+      background: transparent; color: #94a3b8;
+      border: none; padding: 10px; border-radius: 8px;
+      font-weight: bold; font-size: 14px; cursor: pointer;
+    }
+    .tab.active { background: #6366f1; color: #fff; }
+    input[type="text"], textarea {
+      width: 100%; background: #0b0d14;
+      border: 1px solid #334155; color: #f8fafc;
+      border-radius: 12px; padding: 12px;
+      font-size: 14px; margin-bottom: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: #6366f1; }
+    textarea {
+      height: 170px; font-family: monospace;
+      resize: vertical; line-height: 1.4;
+    }
+    .file-box {
+      border: 2px dashed #334155; border-radius: 12px;
+      padding: 24px; text-align: center; margin-bottom: 12px;
+      background: #0b0d14; cursor: pointer;
+    }
+    .btn-create {
+      width: 100%; border: none; padding: 14px;
+      border-radius: 12px; font-size: 16px; font-weight: bold;
+      color: #fff; cursor: pointer;
+      background: linear-gradient(90deg, #10b981, #6366f1);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+    }
+    .btn-create:active { transform: scale(0.98); }
+    .list-title {
+      margin: 20px 0 10px; font-size: 15px;
+      color: #38bdf8; font-weight: bold;
+    }
+    .project-card {
+      background: #0b0d14; border: 1px solid #1e293b;
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .project-top {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 8px;
+    }
+    .project-name { font-weight: bold; font-size: 15px; color: #f1f5f9; }
+    .project-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      border: none; padding: 6px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: bold; cursor: pointer; color: #fff;
+    }
     .btn-open { background: #10b981; }
-    .btn-copy { background: #3b82f6; }
+    .btn-qr { background: #6366f1; }
     .btn-del { background: #ef4444; }
-    .footer { text-align: center; margin-top: 18px; font-size: 0.8rem; color: #64748b; }
-    #viewer { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; border: none; background: #fff; z-index: 9999; }
+    .hidden { display: none !important; }
+    .footer {
+      text-align: center; margin-top: 16px;
+      font-size: 12px; color: #64748b;
+    }
+    .qr-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: flex; justify-content: center; align-items: center;
+      z-index: 9999; padding: 20px;
+    }
+    .qr-box {
+      background: #1e293b; padding: 20px; border-radius: 16px;
+      text-align: center; max-width: 300px; width: 100%;
+    }
+    .qr-box img { background: #fff; padding: 10px; border-radius: 10px; width: 200px; height: 200px; }
+    /* หน้าต่างเต็มจอแยกเด็ดขาดไม่ซ้อนทับ */
+    #runnerFrame {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      border: none; background: #000; z-index: 10000;
+    }
+    #closeRunnerBtn {
+      position: fixed; top: 10px; right: 10px; z-index: 10001;
+      background: rgba(220, 38, 38, 0.9); color: #fff;
+      border: 1px solid #fff; border-radius: 8px;
+      padding: 6px 12px; font-size: 12px; font-weight: bold;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
   <div class="container" id="mainApp">
     <div class="header">
       <h1>⚡ DROP HOSTING 2026</h1>
       <div class="owner-badge">เจ้าของเว็บ: karn_suchanon</div>
     </div>
-    <div class="status-bar">🟢 NO-OVERLAP 100% — รันเว็บไซต์</div>
+
+    <div class="status-bar">
+      🟢 NO-OVERLAP 100% — แยกหน้าเต็มจอเด็ดขาด
+    </div>
+
     <div class="tabs">
-      <button type="button" class="tab-btn active" id="tabPaste" onclick="switchTab('paste')">วางโค้ด (Paste)</button>
-      <button type="button" class="tab-btn" id="tabUpload" onclick="switchTab('upload')">อัปโหลด (.html)</button>
+      <button class="tab active" id="tabPaste" onclick="switchTab('paste')">วางโค้ด (Paste)</button>
+      <button class="tab" id="tabUpload" onclick="switchTab('upload')">อัปโหลด (.html)</button>
     </div>
-    <input type="text" id="projectName" spellcheck="false" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-game)" />
-    <textarea id="htmlCode" spellcheck="false" placeholder="วางโค้ด HTML ที่นี่..."></textarea>
-    <div class="file-box" id="fileBox" onclick="document.getElementById('fileInput').click()">
-      <p id="fileLabel">📁 แตะเพื่อเลือกไฟล์ .html จากเครื่อง</p>
-      <input type="file" id="fileInput" accept=".html,.htm" style="display:none" onchange="handleFile(this)" />
+
+    <input type="text" id="projectName" placeholder="ตั้งชื่อโปรเจกต์ (เช่น เกมหนีผี)" spellcheck="false">
+
+    <div id="pasteArea">
+      <textarea id="htmlCode" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..." spellcheck="false"></textarea>
     </div>
-    <button type="button" class="deploy-btn" onclick="createProject()">⚡ สร้างและรันเว็บไซต์ทันที</button>
-    <div class="section-title">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="count">0</span>)</div>
+
+    <div id="uploadArea" class="hidden">
+      <div class="file-box" onclick="document.getElementById('fileInput').click()">
+        <div id="fileLabel">📁 แตะเพื่อเลือกไฟล์ .html จากเครื่อง</div>
+        <input type="file" id="fileInput" accept=".html,.htm" class="hidden" onchange="handleFile(this)">
+      </div>
+    </div>
+
+    <button class="btn-create" onclick="createAndRun()">⚡ สร้างและรันเว็บไซต์ทันที</button>
+
+    <div class="list-title">🌐 โปรเจกต์ที่ออนไลน์อยู่ (<span id="count">0</span>)</div>
     <div id="projectList"></div>
+
     <div class="footer">เจ้าของเว็บ: karn_suchanon</div>
   </div>
-  <iframe id="viewer"></iframe>
+
+  <!-- หน้าต่างรันเต็มจอ -->
+  <iframe id="runnerFrame" class="hidden"></iframe>
+  <button id="closeRunnerBtn" class="hidden" onclick="closeRunner()">✖ ปิดเกม</button>
+
+  <!-- หน้าต่าง QR Code -->
+  <div id="qrModal" class="qr-modal hidden" onclick="this.classList.add('hidden')">
+    <div class="qr-box" onclick="event.stopPropagation()">
+      <h3 style="margin-top:0;color:#fff;" id="qrTitle">สแกนเพื่อเปิดเว็บ</h3>
+      <img id="qrImg" src="" alt="QR Code">
+      <p style="font-size:12px;color:#cbd5e1;">สแกน QR Code นี้เพื่อเปิดหน้าเว็บหลัก</p>
+      <button class="btn-sm btn-del" style="width:100%;padding:10px;" onclick="document.getElementById('qrModal').classList.add('hidden')">ปิด</button>
+    </div>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'drop_hosting_2026_projects';
+    let projects = [];
+    let currentMode = 'paste';
+    let uploadedContent = '';
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith('#code=') && typeof LZString !== 'undefined') {
-        const decoded = LZString.decompressFromEncodedURIComponent(hash.replace('#code=', ''));
-        if (decoded) {
-          document.getElementById('mainApp').style.display = 'none';
-          const viewer = document.getElementById('viewer');
-          viewer.style.display = 'block';
-          const doc = viewer.contentWindow.document;
-          doc.open(); doc.write(decoded); doc.close();
-          return;
-        }
-      }
-      renderProjects();
-    });
+    // โหลดข้อมูลเก่าอย่างปลอดภัย ไม่ให้เว็บค้าง
+    try {
+      const saved = localStorage.getItem('drop_host_2026');
+      if (saved) projects = JSON.parse(saved);
+    } catch (e) {
+      projects = [];
+    }
 
     function switchTab(mode) {
+      currentMode = mode;
       document.getElementById('tabPaste').classList.toggle('active', mode === 'paste');
       document.getElementById('tabUpload').classList.toggle('active', mode === 'upload');
-      document.getElementById('htmlCode').style.display = mode === 'paste' ? 'block' : 'none';
-      document.getElementById('fileBox').style.display = mode === 'upload' ? 'block' : 'none';
+      document.getElementById('pasteArea').classList.toggle('hidden', mode !== 'paste');
+      document.getElementById('uploadArea').classList.toggle('hidden', mode !== 'upload');
     }
 
     function handleFile(input) {
@@ -90,84 +203,71 @@
         document.getElementById('projectName').value = file.name.replace(/\.html?$/i, '');
       }
       const reader = new FileReader();
-      reader.onload = (e) => { document.getElementById('htmlCode').value = e.target.result; };
+      reader.onload = function(e) { uploadedContent = e.target.result; };
       reader.readAsText(file);
     }
 
-    function getProjects() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    function saveProjects() {
+      try {
+        localStorage.setItem('drop_host_2026', JSON.stringify(projects));
+      } catch (e) {
+        alert('พื้นที่จัดเก็บในเบราว์เซอร์เต็ม แต่ยังสามารถรันเกมได้ปกติครับ');
+      }
     }
 
-    function saveProjects(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      renderProjects();
-    }
+    function createAndRun() {
+      const nameInput = document.getElementById('projectName').value.trim();
+      const name = nameInput || ('โปรเจกต์ #' + (projects.length + 1));
+      const code = currentMode === 'paste'
+        ? document.getElementById('htmlCode').value.trim()
+        : uploadedContent.trim();
 
-    function createProject() {
-      const name = document.getElementById('projectName').value.trim() || 'project-' + Date.now();
-      const code = document.getElementById('htmlCode').value.trim();
-      if (!code) { alert('กรุณาวางโค้ด HTML หรือเลือกไฟล์ก่อนครับ'); return; }
-      const list = getProjects();
-      list.unshift({ id: Date.now(), name, code, shortUrl: '' });
-      saveProjects(list);
-      document.getElementById('projectName').value = '';
-      document.getElementById('htmlCode').value = '';
-      document.getElementById('fileLabel').innerText = '📁 แตะเพื่อเลือกไฟล์ .html จากเครื่อง';
-    }
-
-    function openProject(id) {
-      const proj = getProjects().find(p => p.id === id);
-      if (!proj) return;
-      const compressed = LZString.compressToEncodedURIComponent(proj.code);
-      window.open(window.location.origin + window.location.pathname + '#code=' + compressed, '_blank');
-    }
-
-    async function copyShortLink(id, btn) {
-      const list = getProjects();
-      const idx = list.findIndex(p => p.id === id);
-      if (idx === -1) return;
-      const proj = list[idx];
-      if (proj.shortUrl) {
-        await navigator.clipboard.writeText(proj.shortUrl);
-        alert('คัดลอกลิงก์สั้นแล้ว:\n' + proj.shortUrl);
+      if (!code) {
+        alert('กรุณาวางโค้ดหรือเลือกไฟล์ HTML ก่อนกดสร้างครับ');
         return;
       }
-      const orig = btn.innerText;
-      btn.innerText = 'กำลังย่อ...'; btn.disabled = true;
-      const longUrl = window.location.origin + window.location.pathname + '#code=' + LZString.compressToEncodedURIComponent(proj.code);
-      try {
-        const res = await fetch('https://is.gd' + encodeURIComponent(longUrl));
-        const data = await res.json();
-        if (data.shorturl) {
-          list[idx].shortUrl = data.shorturl;
-          saveProjects(list);
-          await navigator.clipboard.writeText(data.shorturl);
-          alert('คัดลอกลิงก์สั้นสำเร็จ:\n' + data.shorturl);
-        } else { throw new Error(); }
-      } catch (e) {
-        await navigator.clipboard.writeText(longUrl);
-        alert('คัดลอกลิงก์แบบปกติให้แทนแล้วครับ');
-      } finally {
-        btn.innerText = orig; btn.disabled = false;
-      }
+
+      const newProj = { id: Date.now(), name: name, code: code };
+      projects.unshift(newProj);
+      saveProjects();
+      renderList();
+      runProject(newProj.id);
+    }
+
+    function runProject(id) {
+      const proj = projects.find(p => p.id === id);
+      if (!proj) return;
+      const frame = document.getElementById('runnerFrame');
+      const closeBtn = document.getElementById('closeRunnerBtn');
+      frame.srcdoc = proj.code;
+      frame.classList.remove('hidden');
+      closeBtn.classList.remove('hidden');
+    }
+
+    function closeRunner() {
+      const frame = document.getElementById('runnerFrame');
+      const closeBtn = document.getElementById('closeRunnerBtn');
+      frame.srcdoc = '';
+      frame.classList.add('hidden');
+      closeBtn.classList.add('hidden');
+    }
+
+    function showQR(name) {
+      const url = window.location.href;
+      document.getElementById('qrTitle').innerText = name;
+      document.getElementById('qrImg').src = 'https://qrserver.com' + encodeURIComponent(url);
+      document.getElementById('qrModal').classList.remove('hidden');
     }
 
     function deleteProject(id) {
-      saveProjects(getProjects().filter(p => p.id !== id));
+      projects = projects.filter(p => p.id !== id);
+      saveProjects();
+      renderList();
     }
 
-    function renderProjects() {
-      const list = getProjects();
-      document.getElementById('count').innerText = list.length;
-      const container = document.getElementById('projectList');
-      container.innerHTML = '';
-      list.forEach(p => {
-        const item = document.createElement('div');
-        item.className = 'project-item';
-        item.innerHTML = `<div class="project-name">${p.name}</div><div class="btn-group"><button type="button" class="btn-sm btn-open" onclick="openProject(${p.id})">เปิด</button><button type="button" class="btn-sm btn-copy" onclick="copyShortLink(${p.id}, this)">คัดลอก</button><button type="button" class="btn-sm btn-del" onclick="deleteProject(${p.id})">ลบ</button></div>`;
-        container.appendChild(item);
-      });
-    }
-  </script>
-</body>
-</html>
+    function renderList() {
+      document.getElementById('count').innerText = projects.length;
+      const listEl = document.getElementById('projectList');
+      listEl.innerHTML = '';
+      projects.forEach(p => {
+        const div = document.createElement('div');
