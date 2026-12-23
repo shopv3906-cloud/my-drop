@@ -182,3 +182,228 @@
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drop Hosting ส่วนตัว</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
+  body { margin: 0; background: #f1f5f9; color: #0f172a; padding: 16px; display: flex; justify-content: center; }
+  .container { width: 100%; max-width: 440px; background: #ffffff; border-radius: 20px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  h1 { margin: 0 0 16px; font-size: 22px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .badge { background: #dcfce7; border: 1px solid #86efac; color: #166534; padding: 12px; border-radius: 12px; font-size: 13px; text-align: center; line-height: 1.5; margin-bottom: 18px; }
+  .tabs { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px; }
+  .tab { flex: 1; text-align: center; padding: 12px 8px; font-weight: 700; font-size: 14px; color: #64748b; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .tab.active { color: #1d4ed8; border-bottom-color: #1d4ed8; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  input[type="text"], textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 14px; outline: none; margin-bottom: 12px; }
+  input[type="text"]:focus, textarea:focus { border-color: #1d4ed8; }
+  textarea { height: 150px; resize: vertical; font-family: monospace; }
+  .file-box { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 28px 16px; text-align: center; margin-bottom: 12px; color: #475569; font-size: 14px; cursor: pointer; }
+  .btn-main { width: 100%; padding: 14px; background: #1d4ed8; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .btn-main:active { transform: scale(0.98); }
+  .list-title { margin: 24px 0 12px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .item { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; gap: 6px; }
+  .item-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .actions { display: flex; gap: 6px; }
+  .btn-sm { border: none; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-open { background: #e2e8f0; color: #0f172a; }
+  .btn-copy { background: #10b981; color: #fff; }
+  .btn-del { background: #ef4444; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🚀 Drop Hosting ส่วนตัว</h1>
+  <div class="badge">
+    🟢 <strong>ระบบออนไลน์ 24 ชม. (Cloud Mode Pro)</strong><br>
+    สร้างลิงก์และคัดลอกส่งให้เพื่อนเปิดได้ทันที
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('paste')">วางโค้ด (Paste)</div>
+    <div class="tab" onclick="switchTab('upload')">อัปโหลดไฟล์ (.html)</div>
+  </div>
+
+  <input type="text" id="proj-name" placeholder="ตั้งชื่อโปรเจกต์ (เช่น my-shop)">
+
+  <div id="panel-paste" class="panel active">
+    <textarea id="code-input" placeholder="วางโค้ด HTML / CSS / JS ที่นี่..."></textarea>
+  </div>
+
+  <div id="panel-upload" class="panel">
+    <div class="file-box" onclick="document.getElementById('file-input').click()">
+      📂 แตะเพื่อเลือกไฟล์ <strong>.html</strong> จากเครื่อง
+      <div id="file-label" style="margin-top:6px; color:#1d4ed8; font-weight:600;"></div>
+    </div>
+    <input type="file" id="file-input" accept=".html,.htm" style="display:none" onchange="handleFile(this)">
+  </div>
+
+  <button class="btn-main" onclick="createSite()">สร้างและรันเว็บไซต์ทันที</button>
+
+  <div class="list-title">📁 เว็บไซต์ที่สร้างไว้ (<span id="count">0</span>)</div>
+  <div id="site-list"></div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'drop_hosting_sites_pro';
+  let uploadedCode = '';
+
+  function encodeSafe(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeSafe(b64) {
+    let str = b64.replace(/-/g, '+').replace(/_/g, '/');
+    while (str.length % 4) str += '=';
+    const bin = atob(str);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  (function loadSharedSite() {
+    const hash = window.location.hash;
+    if (!hash || !hash.includes('s=')) return;
+    try {
+      const cleanHash = hash.startsWith('#') ? hash.slice(1) : hash;
+      const parts = cleanHash.split('&');
+      let encoded = '';
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i].startsWith('s=')) {
+          encoded = parts[i].slice(2);
+          break;
+        }
+      }
+      if (encoded) {
+        const html = decodeSafe(encoded);
+        document.open();
+        document.write(html);
+        document.close();
+      }
+    } catch (err) {
+      alert('ไม่สามารถเปิดหน้าเว็บได้ กรุณาลบโปรเจกต์เก่าแล้วกดสร้างใหม่อีกครั้ง');
+    }
+  })();
+
+  function switchTab(mode) {
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.toggle('active', (mode === 'paste' && i === 0) || (mode === 'upload' && i === 1));
+    });
+    document.getElementById('panel-paste').classList.toggle('active', mode === 'paste');
+    document.getElementById('panel-upload').classList.toggle('active', mode === 'upload');
+  }
+
+  function handleFile(input) {
+    const file = input.files[0];
+    if (!file) return;
+    document.getElementById('file-label').textContent = 'ไฟล์ที่เลือก: ' + file.name;
+    if (!document.getElementById('proj-name').value) {
+      document.getElementById('proj-name').value = file.name.replace(/\.html?$/i, '');
+    }
+    const reader = new FileReader();
+    reader.onload = e => { uploadedCode = e.target.result; };
+    reader.readAsText(file);
+  }
+
+  function createSite() {
+    const isPaste = document.getElementById('panel-paste').classList.contains('active');
+    const code = isPaste ? document.getElementById('code-input').value.trim() : uploadedCode.trim();
+    if (!code) {
+      alert('กรุณาวางโค้ดหรือเลือกไฟล์ .html ก่อนครับ');
+      return;
+    }
+
+    const sites = getSites();
+    let rawName = document.getElementById('proj-name').value.trim();
+    if (!rawName) rawName = 'website-' + (sites.length + 1);
+    const slug = rawName.replace(/[^a-zA-Z0-9ก-๙_-]/g, '-');
+
+    const encoded = encodeSafe(code);
+    const baseUrl = window.location.href.split('#')[0];
+    const shareUrl = `${baseUrl}#p=${encodeURIComponent(slug)}&s=${encoded}`;
+
+    sites.unshift({ id: Date.now(), name: slug, url: shareUrl });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
+
+    document.getElementById('proj-name').value = '';
+    document.getElementById('code-input').value = '';
+    document.getElementById('file-label').textContent = '';
+    uploadedCode = '';
+
+    renderList();
+    alert('สร้างเว็บไซต์ "' + slug + '" สำเร็จแล้ว!');
+  }
+
+  function getSites() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function renderList() {
+    const sites = getSites();
+    document.getElementById('count').textContent = sites.length;
+    const list = document.getElementById('site-list');
+    list.innerHTML = '';
+
+    sites.forEach((site, index) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'item-name';
+      nameEl.textContent = '🌐 ' + site.name;
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const btnOpen = document.createElement('button');
+      btnOpen.className = 'btn-sm btn-open';
+      btnOpen.textContent = 'เปิดดู';
+      btnOpen.onclick = () => { window.open(site.url, '_blank'); };
+
+      const btnCopy = document.createElement('button');
+      btnCopy.className = 'btn-sm btn-copy';
+      btnCopy.textContent = 'คัดลอกส่งเพื่อน';
+      btnCopy.onclick = () => copyText(site.url);
+
+      const btnDel = document.createElement('button');
+      btnDel.className = 'btn-sm btn-del';
+      btnDel.textContent = 'ลบ';
+      btnDel.onclick = () => {
+        const updated = getSites().filter(s => s.id !== site.id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        renderList();
+      };
+
+      actions.append(btnOpen, btnCopy, btnDel);
+      div.append(nameEl, actions);
+      list.appendChild(div);
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => alert('คัดลอกลิงก์เรียบร้อย!'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      alert('คัดลอกลิงก์เรียบร้อย!');
+    }
+  }
+
+  renderList();
+</script>
+</body>
+</html>
